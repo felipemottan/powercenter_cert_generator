@@ -1,0 +1,41 @@
+# Como usar o Gerador de Certificados
+
+## Certificados das autoridades certificadoras
+
+Selecione em “Pasta de certificados CA” a pasta que contém os arquivos .CER em formato Base64/PEM das autoridades certificadoras.
+
+## Arquivo cacerts original
+
+Selecione o arquivo JKS “cacerts” da instalação do PowerCenter. Normalmente ele está em:
+
+$INFA_HOME/java/jre/lib/security/cacerts
+
+A aplicação cria uma cópia atualizada. O arquivo original não é alterado.
+
+## Arquivo PKCS12 (PFX)
+
+Para gerar o infa_keystore, selecione um arquivo .PFX ou .P12 do servidor. Ele deve conter:
+
+• o certificado do servidor;
+• a chave privada do servidor;
+• os certificados das autoridades certificadoras da cadeia de emissão.
+
+Se houver erro na geração do PEM, exporte novamente o PFX pelo repositório de certificados do Windows, incluindo todas as autoridades certificadoras da cadeia.
+
+## Gerar somente truststore e cacerts
+
+Marque “Não gerar o repositório da chave privada do servidor do PowerCenter (infa_keystore)” quando precisar atualizar apenas os arquivos dos clientes ou os certificados de confiança. Nesse modo, o PFX, sua senha, a senha do keystore e o OpenSSL não são necessários.
+
+## Pasta de saída
+
+Selecione onde serão gravados os resultados. Na geração completa, serão criados:
+
+• infa_keystore.jks;
+• infa_keystore.pem;
+• infa_truststore.jks;
+• infa_truststore.pem;
+• cacerts atualizado com as CAs internas da organização.
+
+No modo sem infa_keystore, somente infa_truststore.jks, infa_truststore.pem e cacerts serão criados.
+
+A pasta de saída não pode conter arquivos com os mesmos nomes dos resultados que serão gerados.

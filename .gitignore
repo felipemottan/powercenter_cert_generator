@@ -1,0 +1,41 @@
+# Ambientes e caches do Python
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Compilação e distribuição
+build/
+dist/
+*.spec
+
+# Certificados, chaves e repositórios de segurança
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.crt
+*.der
+*.jks
+*.keystore
+cacerts
+
+# Segredos e arquivos locais
+.env
+.env.*
+*.log
+*.tmp
+*.bak
+
+# Editores e sistema operacional
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

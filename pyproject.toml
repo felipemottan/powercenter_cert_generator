@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infa-cert-manager"
+version = "0.4.0"
+description = "Gerador assistido de keystores e truststores para Informatica PowerCenter"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.gui-scripts]
+infa-cert-manager = "infa_cert_manager.app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+infa_cert_manager = ["assets/*"]
